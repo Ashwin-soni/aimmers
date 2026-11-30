@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-mist font-body text-ink antialiased; }
+h1, h2, h3, h4 { @apply font-display; }
+::selection { background: #D8F36A; color: #161616; }
+
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.pause-on-hover:hover .animate-marquee,
+.pause-on-hover:hover .animate-marquee-slow { animation-play-state: paused; }
+
+/* OMR bubble used across the site */
+.bubble { width: 1.5rem; height: 1.5rem; border-radius: 9999px; border: 2px solid #6D5BD0; display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: #6D5BD0; transition: background .3s, color .3s, transform .3s; }
+.bubble.filled { background: #161616; border-color: #161616; color: #fff; transform: scale(1.08); }
+
+:focus-visible { outline: 3px solid #6D5BD0; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---- maths and physics motion ---- */
+@keyframes dotwave { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.45); opacity: .55; } }
+.dotwave { animation: dotwave 2.4s ease-in-out infinite; }
+
+/* Newton's cradle: ball 1 falls, hits, ball 5 swings out, returns, hits ball 1 */
+.cradle-ball { transform-origin: 50% 0; }
+@keyframes cradleL {
+  0% { transform: rotate(-36deg); animation-timing-function: ease-in; }
+  25% { transform: rotate(0); }
+  75% { transform: rotate(0); animation-timing-function: ease-out; }
+  100% { transform: rotate(-36deg); }
+}
+@keyframes cradleR {
+  0%, 25% { transform: rotate(0); animation-timing-function: ease-out; }
+  50% { transform: rotate(36deg); animation-timing-function: ease-in; }
+  75%, 100% { transform: rotate(0); }
+}
+.cradle-l { animation: cradleL 1.6s infinite; }
+.cradle-r { animation: cradleR 1.6s infinite; }
+.hatch { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 2px, transparent 2px 7px); }
+
+/* ---- dashboard theme (admin and student panels only) ---- */
+:root {
+  --panel: 226 226 226; --card: 255 255 255; --row: 242 242 238; --fg: 22 22 22; --shell: 22 22 22;
+  --darkcard: 22 22 22; --pill: 22 22 22; --pilltext: 216 243 106; --bubble: 22 22 22; --dotoff: 232 228 247;
+}
+.dash-dark {
+  --panel: 16 16 16; --card: 30 30 30; --row: 44 44 44; --fg: 238 238 238; --shell: 8 8 8;
+  --darkcard: 6 6 6; --pill: 216 243 106; --pilltext: 22 22 22; --bubble: 84 84 84; --dotoff: 44 42 64;
+  color-scheme: dark;
+}
+.dash-root main, .dash-root main * { transition-property: background-color, border-color, color, box-shadow, opacity, transform; transition-duration: .3s; }
+.dash-dark .bg-teal-soft { background-color: #25330f; }
+.dash-dark .bg-rose-50, .dash-dark .bg-rose-100 { background-color: #3a1c22; }
+.dash-dark .bg-brand-soft { background-color: #2b2757; }
+.dash-dark .bg-sun-soft { background-color: #33380f; }
+.dash-dark .text-teal { color: #bde051; }
+.dash-dark .text-rose-500, .dash-dark .text-rose-600, .dash-dark .text-rose-700 { color: #fb7185; }
+.dash-dark .text-brand { color: #b4a7f5; }
+.dash-dark select option { background: #1e1e1e; color: #eee; }
+@keyframes bell { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-18deg); } 20% { transform: rotate(14deg); } 30% { transform: rotate(-10deg); } 40% { transform: rotate(6deg); } 50% { transform: rotate(0); } }
+.bell-ring { transform-origin: 50% 10%; animation: bell 3.2s ease-in-out infinite; }
